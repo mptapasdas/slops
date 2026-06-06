@@ -1,0 +1,43 @@
+name: Slops
+options:
+  bundleIdPrefix: com.slops
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
+
+targets:
+  Slops:
+    type: application
+    platform: macOS
+    sources:
+      - path: Slops
+    dependencies:
+      - package: KeyboardShortcuts
+    info:
+      path: Slops/Info.plist
+      properties:
+        CFBundleDisplayName: Slops
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true          # menu-bar only, no Dock icon
+        LSMinimumSystemVersion: "14.0"
+    entitlements:
+      path: Slops/Slops.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.slops.Slops
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
